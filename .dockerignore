@@ -1,0 +1,46 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Dependencies (installed in container)
+node_modules
+**/node_modules
+
+# Build outputs (built in container)
+dist
+**/dist
+*.tsbuildinfo
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files (use docker-compose env vars)
+.env
+.env.local
+.env.*.local
+
+# Test and coverage
+coverage
+**/coverage
+**/*.test.ts
+**/*.spec.ts
+
+# Documentation
+*.md
+!packages/mcp-framework/README.md
+
+# Logs
+logs
+*.log
+
+# Misc
+.turbo
+.claude

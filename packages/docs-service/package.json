@@ -1,0 +1,30 @@
+{
+  "name": "@axinom/docs-service",
+  "version": "1.0.0",
+  "description": "Axinom Documentation MCP Service - built on @axinom/mcp-framework",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "axinom-docs-mcp": "./dist/stdio.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "start:stdio": "node dist/stdio.js",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@axinom/mcp-framework": "workspace:*",
+    "cheerio": "^1.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

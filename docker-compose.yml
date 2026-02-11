@@ -1,0 +1,59 @@
+services:
+  docs-service:
+    build:
+      context: .
+      dockerfile: packages/docs-service/Dockerfile
+    container_name: axinom-docs-mcp
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: info
+      PORT: "3000"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_KEY_PREFIX: "docs:"
+      API_KEYS: "${API_KEYS:-dev-key-1,dev-key-2}"
+      DOCS_BASE_URL: https://docs.axinom.com
+      SCRAPER_USER_AGENT: AMCP-DocsBot/1.0
+      SCRAPER_REQUEST_DELAY_MS: "500"
+      SCRAPER_MAX_CONCURRENT: "3"
+      SCRAPER_TIMEOUT_MS: "30000"
+      MAX_PAGES_PER_CONTEXT: "10"
+      MAX_CONTEXT_TOKENS: "50000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - mcp-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  redis:
+    image: redis:7-alpine
+    container_name: axinom-docs-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+    networks:
+      - mcp-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  mcp-network:
+    driver: bridge
+
+volumes:
+  redis-data:
